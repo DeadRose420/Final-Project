@@ -1,0 +1,103 @@
+Seller Login Process: Step-by-Step
+Seller enters their credentials.
+
+The seller types in their username and password on the login screen.
+
+Login Interface sends the credentials to the Authentication Service.
+
+The interface takes what the seller typed and forwards it for validation.
+
+Authentication Service checks the credentials.
+
+It contacts the User Database to verify if the seller’s account is valid.
+
+Two possible outcomes follow:
+✅ If the credentials are valid:
+User Database confirms the account is valid.
+
+It sends a response back saying the credentials match a registered seller.
+
+Authentication Service acknowledges successful authentication.
+
+Seller is redirected to the dashboard.
+
+Seller Dashboard displays seller-specific functions.
+
+The seller can now manage products, view orders, and access other features.
+
+❌ If the credentials are invalid:
+User Database responds that the credentials are incorrect.
+
+Authentication Service reports authentication failure.
+
+Login Interface displays an error message.
+
+The seller is told that the login failed due to incorrect information.
+
+Seller is prompted to retry entering credentials.
+
+
+
+
+1. **Customer reviews their shopping cart.**
+
+   * The customer looks at the items in the cart and decides to proceed with the purchase.
+
+2. **Customer clicks on "Checkout."**
+
+   * This action sends a request to the checkout system to begin the purchase process.
+
+3. **Checkout system checks if the customer is logged in.**
+
+   * If the customer isn't authenticated, the system may prompt them to log in.
+
+4. **Checkout system retrieves customer information.**
+
+   * This includes saved addresses, previous orders, or preferences.
+
+5. **System displays available shipping options to the customer.**
+
+   * For example: standard, express, next-day delivery, etc.
+
+6. **Customer selects a shipping method.**
+
+   * The customer picks the option that suits their needs.
+
+7. **System then displays payment options.**
+
+   * This could include credit/debit cards, PayPal, or digital wallets.
+
+8. **Customer selects a payment method.**
+
+   * They choose how they want to pay.
+
+9. **System asks the customer to enter payment details.**
+
+   * A form appears for entering card details, billing info, etc.
+
+10. **Customer enters the payment information and submits it.**
+
+11. **Checkout system sends the payment request to the Payment System.**
+
+12. **The Payment System processes the payment.**
+
+13. **Two possible outcomes follow:**
+
+    * **If the payment is successful:**
+
+      * Payment System sends a confirmation back to the Checkout System.
+      * Checkout System updates the customer’s order history.
+      * Customer sees a confirmation screen with order details.
+
+    * **If the payment fails:**
+
+      * Payment System notifies the Checkout System of the failure.
+      * Customer sees an error message and may retry or change the payment method.
+
+14. **Optional step: the customer cancels the checkout.**
+
+    * At any point before final confirmation, the customer may choose to cancel.
+    * Checkout system handles the cancellation and stops the process.
+
+---
+

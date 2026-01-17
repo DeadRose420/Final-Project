@@ -1,0 +1,57 @@
+Check if the customer is logged in.
+
+If not, redirect to login and authenticate.
+
+Navigate to the "My Orders" page.
+
+System fetches order data from the database.
+
+Display a list of the customer’s orders.
+
+Customer selects an order from the list.
+
+System displays detailed info about that order.
+
+Optional: customer may track the order, download invoice, or cancel it.
+
+
+
+
+
+
+
+
+
+
+Seller logs into the system.
+
+Open the Inventory Management section.
+
+Choose an action: Add, Update, or Delete a product.
+
+For Add:
+
+Enter new product details.
+
+Validate the input (check for errors or missing fields).
+
+If valid, add product to the database.
+
+For Update:
+
+Select a product to edit.
+
+Modify details and validate input.
+
+If valid, save the changes.
+
+For Delete:
+
+Select the product.
+
+Confirm deletion.
+
+System deletes the product.
+
+Show a confirmation message after each successful action.
+

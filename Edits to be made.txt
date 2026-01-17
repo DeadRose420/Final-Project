@@ -1,0 +1,4 @@
+Work on report. make sure you fix the use cases, scenarios etc.
+as well as adding the UML Use Case Diagram 
+add UML Sequence if ok
+add Class Diagram + Explain all relationships if ok

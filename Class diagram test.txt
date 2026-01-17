@@ -1,0 +1,152 @@
+@startuml
+' Main entities
+class Visitor {
+  +contactSupport()
+  +login()
+  +signup()
+}
+
+class Customer {
+  -Id: int
+  -username: string
+  -email: string
+  -password: string
+  -phoneNumber: string
+  +ManageCart()
+  +viewOrder()
+  +trackOrder()
+  +cancelOrder()
+  +rateProduct()
+  +ManageWishlist()
+  +manageProfile()
+}
+
+class Seller {
+  -sellerId: int
+  -storeName: string
+  +manageInventory()
+  +analyzeProductPerformance()
+  +manageCustomerOrders()
+  +manageRefunds()
+  +checkSupportRequests()
+}
+
+class Product {
+  -productId: int
+  -name: string
+  -description: string
+  -price: float
+  -category: string
+  -stock: int
+  -rating: float
+  +addToCart()
+  +search()
+  +view()
+}
+
+class Order {
+  -orderId: int
+  -customerId: int
+  -orderDate: date
+  -status: string
+  -totalAmount: float
+  +process()
+  +track()
+  +cancel()
+}
+
+class OrderDetails {
+  -orderDetailId: int
+  -orderId: int
+  -productId: int
+  -quantity: int
+  -unitPrice: float
+  -subtotal: float
+  +calculateSubtotal()
+}
+
+class Cart {
+  -cartId: int
+  -customerId: int
+  -totalAmount: float
+  +removeProduct()
+  +updateQuantity()
+  +applyDiscount()
+  +checkout()
+}
+
+class CartItem {
+  -productId: int
+  -quantity: int
+  -price: float
+}
+
+class Payment {
+  -paymentId: int
+  -orderId: int
+  -amount: float
+  -paymentDate: date
+  -paymentMethod: string
+  -status: string
+  +processPayment()
+  +detectFraud()
+  +processRefund()
+}
+
+class Wishlist {
+  -wishlistId: int
+  -customerId: int
+  +addProduct()
+  +removeProduct()
+  +moveToCart()
+}
+
+class Promotion {
+  -promotionId: int
+  -code: string
+  -discountType: string
+  -discountValue: float
+  -startDate: date
+  -endDate: date
+  +applyToCart()
+}
+
+class LoyaltyProgram {
+  -customerId: int
+  -points: int
+  -tier: string
+  +earnPoints()
+  +redeemPoints()
+  +upgradeTier()
+}
+
+class SupportTicket {
+  -ticketId: int
+  -customerId: int
+  -subject: string
+  -description: string
+  -status: string
+  -creationDate: date
+  +createTicket()
+  +updateTicket()
+  +resolveTicket()
+}
+
+
+' Relationships
+Visitor <|-- Customer : is a
+Visitor <|-- Seller : is a
+Customer "1" -- "1" Cart : has
+Customer "1" -- "0..*" Order : views
+Customer "1" -- "0..1" Wishlist : has
+Customer "1" -- "0..*" SupportTicket : creates
+Customer "1" -- "0..1" LoyaltyProgram : enrolls in
+Seller "1" -- "0..*" Product : manages
+Cart "1" -- "0..*" CartItem : contains
+CartItem "0..*" -- "1" Product : references
+Cart "1" --> "0..1" Order : checkout creates
+Order "1" -- "1..*" OrderDetails : contains
+OrderDetails "0..*" -- "1" Product : references
+Order "1" -- "0..1" Payment : has
+Order "0..*" -- "0..1" Promotion : applies
+@enduml
